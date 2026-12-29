@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-argocd-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flask-argocd
+  template:
+    metadata:
+      labels:
+        app: flask-argocd
+    spec:
+      containers:
+        - name: flask-container
+          image: vaishnavipatil123/flask-app:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
